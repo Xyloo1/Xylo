@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Legends RG Invite</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 2px solid #38bdf8;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 25px #38bdf8;
+      max-width: 400px;
+      width: 90%;
+      display: none;
+    }
+    .card.active {
+      display: block;
+    }
+    h1 {
+      font-size: 2rem;
+      text-shadow: 0 0 10px #38bdf8;
+    }
+    p {
+      margin: 15px 0;
+      font-size: 1.1rem;
+    }
+    button {
+      background: #38bdf8;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 10px;
+      color: #fff;
+    }
+    button:hover {
+      background: #0284c7;
+      box-shadow: 0 0 15px #38bdf8;
+      transform: scale(1.05);
+    }
+    input, select {
+      margin: 10px 0;
+      padding: 10px;
+      width: 90%;
+      border-radius: 8px;
+      border: 1px solid #38bdf8;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Invitation Card -->
+  <div class="card active" id="inviteCard">
+    <h1>TARA RG?</h1>
+    <p>Huwag kana maarte ikaw na nga niyayaya ng malakas e </p>
+    <button onclick="yesRG()">TARA!</button>
+    <button onclick="noRG()"> AYOKO NGA!</button>
+  </div>
+
+  <!-- Form Card -->
+  <div class="card" id="formCard">
+    <h1>QUICKIE SURVEY LANG HEHE </h1>
+    <p>PASAGOT NALANG PARA MALAMAN KO ROLE MO </p>
+    <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
+    <form action="https://formspree.io/f/xqadarob" method="POST" id="mlForm">
+      <label for="ign">In-Game Name/ID:</label>
+      <input type="text" name="ign" placeholder="Enter your ML name" required>
+
+      <label for="role">Preferred Role:</label>
+      <select name="role" required>
+        <option value="">--Choose Role--</option>
+        <option>Tank</option>
+        <option>Support</option>
+        <option>Marksman</option>
+        <option>Mage</option>
+        <option>Assassin</option>
+        <option>Fighter</option>
+      </select>
+
+      <label for="hero">SINO MAIN MO?:</label>
+      <input type="text" name="hero" placeholder="Preferably Angela main sana" required>
+
+      <button type="submit">🚀 Let’s Go!</button>
+    </form>
+  </div>
+
+  <!-- End Card --> 
+  <div class="card" id="endCard">
+    <h1>❌ EDI HUWAG! </h1>
+    <p>Ang arte mo kala mo naman malakas ka!</p>
+  </div>
+
+  <!-- Final Confirmation -->
+  <div class="card" id="doneCard">
+    <h1>✅ Ready!</h1>
+    <p>Open kana agad wait mo nalang friend request ko</p>
+  </div>
+
+  <script>
+    function yesRG() {
+      document.getElementById("inviteCard").classList.remove("active");
+      document.getElementById("formCard").classList.add("active");
+    }
+
+    function noRG() {
+      document.getElementById("inviteCard").classList.remove("active");
+      document.getElementById("endCard").classList.add("active");
+    }
+
+    // Show confirmation after submit
+    document.getElementById("mlForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const form = e.target;
+      fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        form.reset();
+        document.getElementById("formCard").classList.remove("active");
+        document.getElementById("doneCard").classList.add("active");
+      }).catch(error => {
+        alert("❌ Error sending data. Please try again!");
+      });
+    });
+  </script>
+</body>
+</html>
